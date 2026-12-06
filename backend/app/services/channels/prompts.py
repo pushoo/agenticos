@@ -29,6 +29,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.capabilities import all_capabilities
 from app.agents.mcp import PLATFORM_MCP_PREFIX, tool_prefix
 from app.core.background import spawn_after_commit
+from app.core.config import settings
 from app.core.exceptions import AppException, AuthorizationError
 from app.core.permissions import AuthContext, OrgRoleName, Perm
 from app.core.tool_identity import ToolIdentity
@@ -188,7 +189,7 @@ def call_action(tool_name: str) -> str:
 def _service_name(prefix: str) -> str:
     """A server's name as people write it: the product's own, a catalog entry's, else the prefix."""
     if prefix == PLATFORM_MCP_PREFIX:
-        return "AgenticOS"
+        return settings.PROJECT_NAME
     named = next((entry.name for entry in CATALOG if tool_prefix(entry.key) == prefix), None)
     return named or prefix.capitalize()
 

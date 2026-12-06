@@ -24,6 +24,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.spec import AgentSpec, BudgetSpec
+from app.core.config import settings
 from app.core.exceptions import (
     AppException,
     AuthorizationError,
@@ -596,7 +597,7 @@ def _log_install_failure(exc: AppException, failure: str, *args: object) -> None
 
 def _fallback_name(template: agent_templates.AgentTemplate) -> str:
     """The name it installs under where an agent already took the template's handle."""
-    return f"{template.name} (AgenticOS)"
+    return f"{template.name} ({settings.PROJECT_NAME})"
 
 
 def _template() -> agent_templates.AgentTemplate:

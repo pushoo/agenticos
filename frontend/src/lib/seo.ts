@@ -23,15 +23,15 @@ export const SITE = {
    * `[locale]` segment and so have no locale to translate against.
    */
   // i18n-exempt: see above.
-  tagline: "One place to build, run and govern your company's AI agents",
+  tagline: "GetNorthPath's AI agents, built, run and governed in one place",
   /** One-paragraph default description (≤160 chars for SERP truncation). */
   description:
     // i18n-exempt: the tagline's reason, one line up - metadata read above `[locale]`.
-    "Self-hosted, open source, and yours: agents are configuration you own, running on your infrastructure, against your keys.",
+    "Get North Path OS is the GetNorthPath workspace for building, running and governing AI agents for Canadian immigration tools.",
   /** Twitter handle for `twitter:site` (with @). Empty string disables. */
   twitter: "",
   /** Theme color used in PWA manifest + browser chrome. */
-  themeColor: "#0E0E0C",
+  themeColor: "#f8f8f7",
   /** Long-form keywords. Light SEO weight today; useful for clarity. */
   keywords: [
     "AI agents",

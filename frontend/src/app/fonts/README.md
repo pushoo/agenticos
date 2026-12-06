@@ -5,12 +5,12 @@ point — `next/font/google` resolved the same families against `fonts.gstatic.c
 `next build` ran, so a 404 from the CDN failed the build on branches that had not touched
 the frontend at all (#572). A vendored file cannot 404.
 
-Each family has **latin**, **latin-ext** and **vietnamese** files. Inter and Geist
-Mono also have a
-**cyrillic** subset. The faces declared in `layout.tsx` share one `font-family`
+Inter and Geist Mono have **latin**, **latin-ext**, **vietnamese** and **cyrillic**
+files; Sora has **latin** and **latin-ext** only. The faces declared in `layout.tsx` share one `font-family`
 per typeface and use the Google Fonts `unicode-range` for each subset. The
 browser only fetches an extra subset when it renders a matching glyph.
-Ukrainian headings use Inter because Bricolage Grotesque lacks Cyrillic.
+Sora has no Cyrillic or Vietnamese subset, so Ukrainian headings use Inter and
+Vietnamese heading glyphs fall back to Inter through the display stack.
 
 Every file carries its family's full `wght` axis: Google does not axis-subset, so
 `wght@400..700` and `wght@100..900` return the same bytes. The range in `layout.tsx` is a
@@ -18,19 +18,18 @@ declaration about which weights the face may serve, not a property of the file �
 outside it is clamped, not synthesized. Widening one is a one-line edit to `layout.tsx`,
 with nothing to re-download.
 
-| File                                  | Family              | Declared | Axis in the file | Google Fonts version |
-| ------------------------------------- | ------------------- | -------- | ---------------- | -------------------- |
-| `bricolage-grotesque-latin.woff2`     | Bricolage Grotesque | 700–800  | 200–800          | v9                   |
-| `bricolage-grotesque-latin-ext.woff2` | Bricolage Grotesque | 700–800  | 200–800          | v9                   |
-| `inter-cyrillic.woff2`                | Inter               | 400–700  | 100–900          | v20                  |
-| `inter-latin.woff2`                   | Inter               | 400–700  | 100–900          | v20                  |
-| `inter-latin-ext.woff2`               | Inter               | 400–700  | 100–900          | v20                  |
-| `geist-mono-cyrillic.woff2`           | Geist Mono          | 400–500  | 100–900          | v6                   |
-| `geist-mono-latin.woff2`              | Geist Mono          | 400–500  | 100–900          | v6                   |
-| `geist-mono-latin-ext.woff2`          | Geist Mono          | 400–500  | 100–900          | v6                   |
-| `bricolage-grotesque-vietnamese.woff2` | Bricolage Grotesque | 700–800 | 200–800 | v9 |
-| `inter-vietnamese.woff2` | Inter | 400–700 | 100–900 | v20 |
-| `geist-mono-vietnamese.woff2` | Geist Mono | 400–500 | 100–900 | v6 |
+| File                          | Family     | Declared | Axis in the file | Google Fonts version |
+| ----------------------------- | ---------- | -------- | ---------------- | -------------------- |
+| `sora-latin.woff2`            | Sora       | 600–700  | 100–800          | v17                  |
+| `sora-latin-ext.woff2`        | Sora       | 600–700  | 100–800          | v17                  |
+| `inter-latin.woff2`           | Inter      | 400–700  | 100–900          | v20                  |
+| `inter-latin-ext.woff2`       | Inter      | 400–700  | 100–900          | v20                  |
+| `inter-vietnamese.woff2`      | Inter      | 400–700  | 100–900          | v20                  |
+| `inter-cyrillic.woff2`        | Inter      | 400–700  | 100–900          | v20                  |
+| `geist-mono-latin.woff2`      | Geist Mono | 400–500  | 100–900          | v6                   |
+| `geist-mono-latin-ext.woff2`  | Geist Mono | 400–500  | 100–900          | v6                   |
+| `geist-mono-vietnamese.woff2` | Geist Mono | 400–500  | 100–900          | v6                   |
+| `geist-mono-cyrillic.woff2`   | Geist Mono | 400–500  | 100–900          | v6                   |
 
 All three are SIL Open Font License 1.1 — see `OFL.txt`, which carries the copyright
 notice of each.

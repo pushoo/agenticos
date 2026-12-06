@@ -7,7 +7,7 @@ import { CONTROL_DISABLED, CONTROL_FOCUS, SECONDARY_CONTROL } from "./control-st
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  `${CONTROL_FOCUS} ${CONTROL_DISABLED} pressable-control inline-flex touch-hit touch-manipulation items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-colors duration-[var(--duration-fast)] disabled:pointer-events-none aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[loading=true]:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0`,
+  `${CONTROL_FOCUS} ${CONTROL_DISABLED} pressable-control inline-flex touch-hit touch-manipulation items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors duration-[var(--duration-fast)] disabled:pointer-events-none aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[loading=true]:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0`,
   {
     variants: {
       // Primary actions carry full contrast; repeated row actions use softer fills.
@@ -15,7 +15,7 @@ const buttonVariants = cva(
         // Unavailable, the primary action is a quiet neutral control with
         // muted text: half-transparent ink read as a muddy grey slab.
         default:
-          "border border-foreground/10 bg-action text-action-foreground hover:border-foreground/15 hover:bg-action-hover active:bg-action-active not-data-[loading=true]:disabled:border-transparent not-data-[loading=true]:disabled:bg-control not-data-[loading=true]:disabled:text-muted-foreground not-data-[loading=true]:disabled:opacity-100",
+          "border border-foreground/10 bg-action text-action-foreground shadow-[var(--shadow-cta)] hover:border-foreground/15 hover:bg-action-hover active:bg-action-active not-data-[loading=true]:disabled:border-transparent not-data-[loading=true]:disabled:bg-control not-data-[loading=true]:disabled:text-muted-foreground not-data-[loading=true]:disabled:opacity-100 not-data-[loading=true]:disabled:shadow-none",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/80",
         "destructive-ghost":

@@ -24,9 +24,9 @@ import { SITE, siteOrigin } from "@/lib/seo";
 // one of its own that no stack names. Rename a const and its string must
 // follow.
 const display = localFont({
-  src: "./fonts/bricolage-grotesque-latin.woff2",
+  src: "./fonts/sora-latin.woff2",
   variable: "--font-display",
-  weight: "700 800",
+  weight: "600 700",
   display: "swap",
   declarations: [
     {
@@ -39,9 +39,9 @@ const display = localFont({
 });
 
 const displayExt = localFont({
-  src: "./fonts/bricolage-grotesque-latin-ext.woff2",
+  src: "./fonts/sora-latin-ext.woff2",
   variable: "--font-display-ext",
-  weight: "700 800",
+  weight: "600 700",
   display: "swap",
   preload: false,
   adjustFontFallback: false,
@@ -51,7 +51,7 @@ const displayExt = localFont({
       prop: "unicode-range",
       value:
         // i18n-exempt: a CSS unicode-range value, not copy.
-        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF",
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
     },
   ],
 });
@@ -145,24 +145,6 @@ const monoCyrillic = localFont({
   declarations: [
     { prop: "font-family", value: "mono" },
     { prop: "unicode-range", value: "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116" },
-  ],
-});
-
-const displayVi = localFont({
-  src: "./fonts/bricolage-grotesque-vietnamese.woff2",
-  variable: "--font-display-vi",
-  weight: "700 800",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "font-family", value: "display" },
-    {
-      prop: "unicode-range",
-      value:
-        // i18n-exempt: a CSS unicode-range value, not copy.
-        "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
-    },
   ],
 });
 
@@ -301,7 +283,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${display.variable} ${displayExt.variable} ${displayVi.variable} ${body.variable} ${bodyExt.variable} ${bodyVi.variable} ${bodyCyrillic.variable} ${mono.variable} ${monoExt.variable} ${monoVi.variable} ${monoCyrillic.variable}`}
+      className={`${display.variable} ${displayExt.variable} ${body.variable} ${bodyExt.variable} ${bodyVi.variable} ${bodyCyrillic.variable} ${mono.variable} ${monoExt.variable} ${monoVi.variable} ${monoCyrillic.variable}`}
     >
       <head>
         {/* Before the first paint, so a reduced-motion preference holds from frame one. */}

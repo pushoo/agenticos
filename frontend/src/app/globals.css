@@ -161,10 +161,12 @@
 
 /* --- Layer 1: the accent ramp. This is the retheme knob. ----------------- */
 :root {
-  /* Blue identifies links, selection and focus; status and identity colors
-     keep their own meanings. Primary actions remain neutral. */
-  --brand-h: 255;
-  --brand-c: 0.14;
+  /* GetNorthPath maple red (#b52b21 at brand-700), as on
+     passportsize.getnorthpath.com. It marks the one primary action per view,
+     links, selection and checked controls; status and identity colours keep
+     their own meanings, and every page surface stays neutral. */
+  --brand-h: 29;
+  --brand-c: 0.175;
 
   --brand-50: oklch(97% calc(var(--brand-c) * 0.06) var(--brand-h));
   --brand-100: oklch(94% calc(var(--brand-c) * 0.12) var(--brand-h));
@@ -278,13 +280,13 @@
 
   /* Neutral page chrome. Page, card and floating surfaces have separate roles;
      fields share the raised surface so they stay legible on the page and in dialogs. */
-  --color-sidebar: #f4f4f6;
-  --color-background: #fafafa;
-  --color-foreground: #242428;
+  --color-sidebar: #f0f0ef;
+  --color-background: #f8f8f7;
+  --color-foreground: #171717;
   --color-card: oklch(100% 0 0);
-  --color-card-foreground: #242428;
+  --color-card-foreground: #171717;
   --color-popover: oklch(100% 0 0);
-  --color-popover-foreground: #242428;
+  --color-popover-foreground: #171717;
   /* The document peek: a card's content drawn as a sheet of paper resting in a
      well, with the rest of it stacked behind. The paper is always the lightest
      of the three, in both themes, which is why these are their own tokens
@@ -298,20 +300,21 @@
   --color-primary-foreground: oklch(98.5% 0 0);
   --color-primary-hover: oklch(30% 0.01 250);
   --color-primary-active: oklch(37% 0.012 250);
-  --color-action: #2c2c2c;
-  --color-action-foreground: #f7f7f9;
-  --color-action-hover: #3b3b3b;
-  --color-action-active: #232323;
-  --color-secondary: #eeeef1;
-  --color-secondary-foreground: oklch(22% 0.004 265);
-  --color-muted: #eeeef1;
-  --color-muted-foreground: #62626b;
+  /* The default button is the GetNorthPath call to action: maple red, white text. */
+  --color-action: var(--brand-700);
+  --color-action-foreground: oklch(100% 0 0);
+  --color-action-hover: var(--brand-800);
+  --color-action-active: var(--brand-900);
+  --color-secondary: #f0f0ef;
+  --color-secondary-foreground: #262626;
+  --color-muted: #f0f0ef;
+  --color-muted-foreground: #5f5f5c;
   /* Deeper than `muted`, where the two used to be the same value. `accent` is
      what paints a selected nav row and a hover, and the sidebar it paints them
      on is now a tinted surface of its own - at the muted step the selected row
      was a 1.01:1 difference from the column behind it, which is no difference. */
-  --color-accent: #e5e5eb;
-  --color-accent-foreground: oklch(22% 0.004 265);
+  --color-accent: #e5e5e3;
+  --color-accent-foreground: #262626;
   /* Washed from `oklch(57.7% 0.245 27.325)`, which was the loudest thing on
      any page it appeared on. At this chroma the fill still carries white text
      at 4.85:1 - above the 4.5 a label owes its button - and reads as a refusal
@@ -329,7 +332,7 @@
      the loudest. */
   --color-warning: oklch(64% 0.1 72);
   --color-success: oklch(58% 0.1 155);
-  --color-border: #dedee5;
+  --color-border: #e5e5e3;
   --color-destructive-ink: #a52a34;
   --color-warning-ink: #795000;
   --color-success-ink: #236846;
@@ -341,8 +344,8 @@
   --color-ring: color-mix(in oklab, var(--color-foreground) 65%, transparent);
 
   /* Radius */
-  --radius: 0.5rem;
-  --radius-card: 0.75rem;
+  --radius: 0.625rem;
+  --radius-card: 1rem;
   --radius-pill: 999px;
 
   /* Elevation. One soft step for resting cards - borders do the separating,
@@ -350,10 +353,12 @@
      things that float (menus, dialogs). */
   --shadow-card: 0 1px 2px 0 oklch(0% 0 0 / 0.05), 0 1px 3px 0 oklch(0% 0 0 / 0.03);
   --shadow-float: 0 2px 4px oklch(0% 0 0 / 0.04), 0 12px 32px -8px oklch(0% 0 0 / 0.12);
-  --shadow-dialog: 0 2px 8px oklch(0% 0 0 / 0.06), 0 24px 64px -16px oklch(0% 0 0 / 0.18);
+  --shadow-dialog: 0 2px 8px oklch(0% 0 0 / 0.06), 0 24px 60px -28px oklch(14.5% 0 0 / 0.16);
+  /* The red glow under the primary call to action. */
+  --shadow-cta: 0 10px 28px -12px color-mix(in oklab, var(--color-action) 40%, transparent);
 
   /* Typography */
-  --font-display: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-display: var(--font-display), "Sora", var(--font-body), "Inter", system-ui, sans-serif;
   --font-body: var(--font-body), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-mono), "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -471,10 +476,10 @@
     --color-primary-foreground: oklch(16% 0.01 250);
     --color-primary-hover: oklch(88% 0.004 250);
     --color-primary-active: oklch(81% 0.005 250);
-    --color-action: #dddde3;
-    --color-action-foreground: #242428;
-    --color-action-hover: #e9e9ee;
-    --color-action-active: #ccccd4;
+    --color-action: var(--brand-600);
+    --color-action-foreground: oklch(100% 0 0);
+    --color-action-hover: var(--brand-700);
+    --color-action-active: var(--brand-800);
     --color-brand: var(--brand-400);
     --color-brand-hover: var(--brand-300);
     --color-brand-active: var(--brand-200);
@@ -525,10 +530,10 @@
   --color-primary-foreground: oklch(16% 0.01 250);
   --color-primary-hover: oklch(88% 0.004 250);
   --color-primary-active: oklch(81% 0.005 250);
-  --color-action: #dddde3;
-  --color-action-foreground: #242428;
-  --color-action-hover: #e9e9ee;
-  --color-action-active: #ccccd4;
+  --color-action: var(--brand-600);
+  --color-action-foreground: oklch(100% 0 0);
+  --color-action-hover: var(--brand-700);
+  --color-action-active: var(--brand-800);
   --color-brand: var(--brand-400);
   --color-brand-hover: var(--brand-300);
   --color-brand-active: var(--brand-200);
@@ -581,17 +586,18 @@
   --color-card-foreground: #242428;
   --color-muted: #eeeef1;
   --color-muted-foreground: #62626b;
-  --color-border: #dedee5;
+  --color-border: #e5e5e3;
   /* A pinned-light subtree inside a dark root needs the light accent mapping
      too, or its buttons and links keep the root theme's accent. */
   --color-primary: oklch(21% 0.01 250);
   --color-primary-foreground: oklch(98.5% 0 0);
   --color-primary-hover: oklch(30% 0.01 250);
   --color-primary-active: oklch(37% 0.012 250);
-  --color-action: #2c2c2c;
-  --color-action-foreground: #f7f7f9;
-  --color-action-hover: #3b3b3b;
-  --color-action-active: #232323;
+  /* The default button is the GetNorthPath call to action: maple red, white text. */
+  --color-action: var(--brand-700);
+  --color-action-foreground: oklch(100% 0 0);
+  --color-action-hover: var(--brand-800);
+  --color-action-active: var(--brand-900);
   --color-brand: var(--brand-700);
   --color-brand-hover: var(--brand-800);
   --color-brand-active: var(--brand-900);
@@ -637,10 +643,10 @@
   --color-primary-foreground: oklch(16% 0.01 250);
   --color-primary-hover: oklch(88% 0.004 250);
   --color-primary-active: oklch(81% 0.005 250);
-  --color-action: #dddde3;
-  --color-action-foreground: #242428;
-  --color-action-hover: #e9e9ee;
-  --color-action-active: #ccccd4;
+  --color-action: var(--brand-600);
+  --color-action-foreground: oklch(100% 0 0);
+  --color-action-hover: var(--brand-700);
+  --color-action-active: var(--brand-800);
   --color-brand: var(--brand-400);
   --color-brand-hover: var(--brand-300);
   --color-brand-active: var(--brand-200);
@@ -759,7 +765,7 @@
   }
 }
 
-/* Bricolage Grotesque has no Cyrillic. Inter keeps Ukrainian headings in one face. */
+/* Sora has no Cyrillic. Inter keeps Ukrainian headings in one face. */
 html:lang(uk) {
   --font-display: var(--font-body);
 }

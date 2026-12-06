@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.spec import AgentSpec, PlatformMcpServerRef
+from app.core.config import settings
 from app.core.exceptions import AuthorizationError, BadRequestError, NotFoundError
 from app.core.permissions import AuthContext, OrgRoleName
 from app.db.models.agent import Agent
@@ -408,7 +409,7 @@ async def test_an_agent_already_called_that_does_not_stop_it_existing(db: AsyncS
     state = await AssistantService(db).state(ctx)
 
     # The handle had to differ; the console still calls it the Architect.
-    assert state.name == "Architect (AgenticOS)"
+    assert state.name == f"Architect ({settings.PROJECT_NAME})"
     assert state.named_by_default
 
 

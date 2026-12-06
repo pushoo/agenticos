@@ -388,7 +388,7 @@ class TestTheShippedAgenticOSAgent:
         template = agent_templates.get(agent_templates.STARTER_TEMPLATE)
 
         assert template is not None
-        assert template.name == "AgenticOS"
+        assert template.name == "GetNorthPath"
         assert template.avatar is not None
         assert template.avatar.read_bytes().startswith(b"\x89PNG")
 

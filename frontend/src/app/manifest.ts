@@ -20,7 +20,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#0E0E0C",
+    background_color: SITE.themeColor,
     theme_color: SITE.themeColor,
     categories: ["productivity", "business", "ai"],
     icons: [

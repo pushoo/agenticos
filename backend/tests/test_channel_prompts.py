@@ -15,6 +15,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from app.agents.ask_user import QuestionChoice, QuestionItem
+from app.core.config import settings
 from app.core.exceptions import BadRequestError
 from app.db.models.agent_run import ApprovalStatus, RunStatus
 from app.db.models.channel_prompt import APPROVAL, FOLLOW_UP, QUESTION
@@ -383,7 +384,9 @@ class TestTheApprovalReadsAsARequest:
         assert call_action("notion_notion-search") == "search in Notion"
 
     def test_the_platform_server_is_named_as_the_product_is(self):
-        assert call_action("agenticos_create_routine") == "create routine in AgenticOS"
+        assert (
+            call_action("agenticos_create_routine") == f"create routine in {settings.PROJECT_NAME}"
+        )
 
     def test_a_catalog_server_is_named_as_its_catalog_entry(self):
         assert call_action("github_create_issue") == "create issue in GitHub"

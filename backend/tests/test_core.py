@@ -23,7 +23,7 @@ class TestSettings:
 
     def test_project_name_is_set(self):
         """The built-in name is the product's own spelling; a deployment's `.env` may differ."""
-        assert Settings.model_fields["PROJECT_NAME"].default == "AgenticOS"
+        assert Settings.model_fields["PROJECT_NAME"].default == "Get North Path OS"
 
     def test_api_v1_str_is_set(self):
         """Test API version string is set."""

@@ -352,7 +352,7 @@ def _sentence(words: Sequence[str]) -> str:
 def approval_action(tool_id: str) -> str:
     """What a parked call does, in words, the way the console's approval card says it.
 
-    `agenticos_publish_agent` reads "Publish agent in AgenticOS", a catalog server's
+    `agenticos_publish_agent` reads "Publish agent in <PROJECT_NAME>", a catalog server's
     `notion_notion-search` "Search in Notion", and any other tool its name spelled
     out - `send_email` is "Send email". A prefix names a service only where the
     catalog knows it or the rest carries the hyphens MCP servers use and this
@@ -363,7 +363,9 @@ def approval_action(tool_id: str) -> str:
     if rest and (service == PLATFORM_MCP_PREFIX or service in services or "-" in rest):
         words = [word for word in re.split(r"[-_]+", rest) if word and word.lower() != service]
         if words:
-            name = "AgenticOS" if service == PLATFORM_MCP_PREFIX else services.get(service)
+            name = (
+                settings.PROJECT_NAME if service == PLATFORM_MCP_PREFIX else services.get(service)
+            )
             return f"{_sentence(words)} in {name or service.capitalize()}"
     return _sentence([word for word in re.split(r"[-_]+", tool_id) if word]) or tool_id
 

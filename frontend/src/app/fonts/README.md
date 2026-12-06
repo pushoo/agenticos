@@ -10,7 +10,8 @@ Mono also have a
 **cyrillic** subset. The faces declared in `layout.tsx` share one `font-family`
 per typeface and use the Google Fonts `unicode-range` for each subset. The
 browser only fetches an extra subset when it renders a matching glyph.
-Ukrainian headings use Inter because Bricolage Grotesque lacks Cyrillic.
+Sora has no Cyrillic or Vietnamese subset, so Ukrainian headings use Inter and
+Vietnamese heading glyphs fall back to Inter through the display stack.
 
 Every file carries its family's full `wght` axis: Google does not axis-subset, so
 `wght@400..700` and `wght@100..900` return the same bytes. The range in `layout.tsx` is a
@@ -20,15 +21,14 @@ with nothing to re-download.
 
 | File                                  | Family              | Declared | Axis in the file | Google Fonts version |
 | ------------------------------------- | ------------------- | -------- | ---------------- | -------------------- |
-| `bricolage-grotesque-latin.woff2`     | Bricolage Grotesque | 700–800  | 200–800          | v9                   |
-| `bricolage-grotesque-latin-ext.woff2` | Bricolage Grotesque | 700–800  | 200–800          | v9                   |
+| `sora-latin.woff2`                    | Sora                | 600–700  | 100–800          | v17                  |
+| `sora-latin-ext.woff2`                | Sora                | 600–700  | 100–800          | v17                  |
 | `inter-cyrillic.woff2`                | Inter               | 400–700  | 100–900          | v20                  |
 | `inter-latin.woff2`                   | Inter               | 400–700  | 100–900          | v20                  |
 | `inter-latin-ext.woff2`               | Inter               | 400–700  | 100–900          | v20                  |
 | `geist-mono-cyrillic.woff2`           | Geist Mono          | 400–500  | 100–900          | v6                   |
 | `geist-mono-latin.woff2`              | Geist Mono          | 400–500  | 100–900          | v6                   |
 | `geist-mono-latin-ext.woff2`          | Geist Mono          | 400–500  | 100–900          | v6                   |
-| `bricolage-grotesque-vietnamese.woff2` | Bricolage Grotesque | 700–800 | 200–800 | v9 |
 | `inter-vietnamese.woff2` | Inter | 400–700 | 100–900 | v20 |
 | `geist-mono-vietnamese.woff2` | Geist Mono | 400–500 | 100–900 | v6 |
 

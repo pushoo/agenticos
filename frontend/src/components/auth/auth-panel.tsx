@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
+import { useBranding } from "@/components/branding/branding-provider";
 import { GlyphIcon } from "@/components/icons/glyph";
 import { AvatarFace } from "@/components/ui/avatar-face";
 import { StatusRing } from "@/components/ui/status-ring";
@@ -97,6 +98,7 @@ function Spinner() {
  */
 export function AuthPanel() {
   const t = useTranslations("pages.auth");
+  const { tagline } = useBranding();
   const art = useTranslations("pages.auth.panelArt");
   const reduced = useReducedMotion();
   const beat = useBeat(reduced);
@@ -111,10 +113,9 @@ export function AuthPanel() {
           "relative flex h-full flex-col items-center justify-center overflow-hidden rounded-3xl",
         )}
       >
-        <div className={cn(styles.blob, styles.lavender, "-top-32 -left-24 size-[30rem]")} />
-        <div className={cn(styles.blob, styles.orchid, "top-1/3 -right-16 size-[24rem]")} />
-        <div className={cn(styles.blob, styles.mint, "-right-32 -bottom-40 size-[30rem]")} />
-        <div className={cn(styles.blob, styles.blue, "-bottom-24 left-1/4 size-[22rem]")} />
+        <div className={cn(styles.blob, styles.glow, "-top-32 -left-24 size-[30rem]")} />
+        <div className={cn(styles.blob, styles.haze, "-right-32 -bottom-40 size-[30rem]")} />
+        <div className={cn(styles.blob, styles.ember, "-bottom-24 left-1/4 size-[22rem]")} />
         <div className="bg-dots absolute inset-0" />
 
         <div className="relative flex flex-1 items-center justify-center">
@@ -241,9 +242,7 @@ export function AuthPanel() {
 
         <div className="relative flex flex-col items-center gap-1.5 px-8 pb-12 text-center">
           <p className="text-foreground text-base font-medium">{t("panelTitle")}</p>
-          <p className="text-muted-foreground max-w-md text-sm">
-            {t.rich("tagline", { b: (chunks) => chunks })}
-          </p>
+          <p className="text-muted-foreground max-w-md text-sm">{tagline}</p>
         </div>
       </div>
     </aside>

@@ -1,41 +1,37 @@
-/* The sign-in panel's dusk wash: the content-os house pastels, blurred. Each
-   is mixed into the card colour first, so the same rule gives a pale wash over
-   the light surface and a low, dusky one over the dark one - no theme switch
-   to keep in step with the three places the console defines dark. */
+/* The sign-in panel's wash: warm off-white with a soft maple-red glow, built
+   from the brand ramp alone. Each blob is mixed into the card colour first, so
+   the same rule gives a pale glow over the light surface and a low, warm one
+   over the dark one - no theme switch to keep in step with the three places the
+   console defines dark. `isolation` and the clip keep the blurred blobs inside
+   the rounded corners, so nothing paints past them. */
 .panel {
-  --dusk-blue: #bbd1ff;
-  --dusk-lavender: #c7b8ff;
-  --dusk-orchid: #f3c6e3;
-  --dusk-mint: #a8e6d6;
-  background: color-mix(in oklab, var(--color-muted) 55%, var(--color-card));
+  isolation: isolate;
+  clip-path: inset(0 round var(--radius-3xl, 1.5rem));
+  background: color-mix(in oklab, var(--color-background) 70%, var(--color-card));
 }
 
 .blob {
   position: absolute;
   border-radius: 9999px;
   filter: blur(72px);
-  opacity: 0.75;
+  opacity: 0.6;
   pointer-events: none;
 }
 
-.blue {
-  background: color-mix(in oklab, var(--dusk-blue) 60%, var(--color-card));
+.glow {
+  background: color-mix(in oklab, var(--brand-300) 55%, var(--color-card));
 }
 
-.lavender {
-  background: color-mix(in oklab, var(--dusk-lavender) 55%, var(--color-card));
+.haze {
+  background: color-mix(in oklab, var(--brand-200) 50%, var(--color-card));
 }
 
-.orchid {
-  background: color-mix(in oklab, var(--dusk-orchid) 55%, var(--color-card));
+.ember {
+  background: color-mix(in oklab, var(--brand-400) 35%, var(--color-card));
 }
 
-.mint {
-  background: color-mix(in oklab, var(--dusk-mint) 50%, var(--color-card));
-}
-
-/* Over the dark surface the pastels mixed into the card read as a grey wash;
+/* Over the dark surface the tints mixed into the card read as a grey wash;
    half the strength keeps them a tint. */
 :global(:root.dark) .blob {
-  opacity: 0.4;
+  opacity: 0.3;
 }

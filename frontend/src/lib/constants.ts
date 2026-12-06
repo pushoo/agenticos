@@ -1,3 +1,4 @@
+// i18n-exempt: the product name, a proper noun that is the same in every language
 export const APP_NAME = "Get North Path OS";
 
 export const ROUTES = {
